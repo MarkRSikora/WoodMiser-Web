@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Shopping / Purchases — WoodMiser</title>
+  <style>
+    :root {
+      --line: #ccc;
+      --thead: #f0f0f0;
+      --tfoot: #fafafa;
+      --muted: #444;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      margin: 20px;
+    }
+
+    h2 { margin: 0 0 8px; }
+
+    .supplier-block {
+      margin: 20px 0 28px;
+      page-break-inside: avoid;
+    }
+
+    .supplier-header {
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    table { width: 100%; border-collapse: collapse; }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 6px 10px;
+      text-align: left;
+    }
+    th { background: var(--thead); }
+    tfoot td { font-weight: bold; background: var(--tfoot); }
+
+    .num { text-align: right; white-space: nowrap; }
+    .nowrap { white-space: nowrap; }
+    .notes { color: var(--muted); }
+
+    /* Make the first data column (Type) pop for fast scanning */
+    tbody td:first-child { font-weight: bold; }
+
+    /* Keep key columns from wrapping awkwardly */
+    td:nth-child(1), td:nth-child(2), td:nth-child(3),
+    td:nth-child(6), td:nth-child(7), td:nth-child(8),
+    td:nth-child(13) { white-space: nowrap; }
+
+    .grand-total {
+      margin-top: 8px;
+      font-size: 1rem;
+      font-weight: bold;
+    }
+
+    @media print {
+      @page { size: landscape; margin: 12mm; }
+      body { font-size: 12pt; }
+      th { background: #eee !important; }
+      .supplier-block { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Shopping / Purchases</h2>
+
+  <!-- Supplier: Menards -->
+  <div class="supplier-block">
+    <div class="supplier-header">Supplier: Menards</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Material</th>
+          <th class="nowrap">Purchase Length</th>
+          <th class="num">Qty</th>
+          <th class="num">Unit Cost</th>
+          <th class="num">Item Subtotal</th>
+          <th class="num nowrap">Length Purchased (in)</th>
+          <th class="num nowrap">Length Used (in)</th>
+          <th class="num nowrap">Use Eff. %</th>
+          <th class="num nowrap">Length Remaining (in)</th>
+          <th class="nowrap">Mark As / Item ID</th>
+          <th>Preference</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Sorted by material → type (implicit size) → length -->
+        <tr>
+          <td>1×2</td>
+          <td>Pine</td>
+          <td class="nowrap">10′</td>
+          <td class="num">1</td>
+          <td class="num">$5.29</td>
+          <td class="num">$5.29</td>
+          <td class="num">120.00</td>
+          <td class="num">82.25</td>
+          <td class="num">68.5%</td>
+          <td class="num">37.75</td>
+          <td class="nowrap">&lt;1&gt;</td>
+          <td>Prefer</td>
+          <td class="notes">Good straight stock</td>
+        </tr>
+        <tr>
+          <td>1×2</td>
+          <td>Pine</td>
+          <td class="nowrap">6′</td>
+          <td class="num">2</td>
+          <td class="num">$3.49</td>
+          <td class="num">$6.98</td>
+          <td class="num">144.00</td>
+          <td class="num">96.25</td>
+          <td class="num">66.8%</td>
+          <td class="num">47.75</td>
+          <td class="nowrap">&lt;2&gt;–&lt;3&gt;</td>
+          <td>Neutral</td>
+          <td class="notes">Watch knots near ends</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="5">Supplier Subtotal — Menards</td>
+          <td class="num">$12.27</td>
+          <td class="num">264.00</td>
+          <td class="num">178.50</td>
+          <td class="num">67.6%</td>
+          <td class="num">85.50</td>
+          <td colspan="3"></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <!-- Supplier: Home Depot -->
+  <div class="supplier-block">
+    <div class="supplier-header">Supplier: Home Depot</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Material</th>
+          <th class="nowrap">Purchase Length</th>
+          <th class="num">Qty</th>
+          <th class="num">Unit Cost</th>
+          <th class="num">Item Subtotal</th>
+          <th class="num nowrap">Length Purchased (in)</th>
+          <th class="num nowrap">Length Used (in)</th>
+          <th class="num nowrap">Use Eff. %</th>
+          <th class="num nowrap">Length Remaining (in)</th>
+          <th class="nowrap">Mark As / Item ID</th>
+          <th>Preference</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1×6</td>
+          <td>Poplar</td>
+          <td class="nowrap">8′</td>
+          <td class="num">1</td>
+          <td class="num">$12.99</td>
+          <td class="num">$12.99</td>
+          <td class="num">96.00</td>
+          <td class="num">84.50</td>
+          <td class="num">88.0%</td>
+          <td class="num">11.50</td>
+          <td class="nowrap">&lt;4&gt;</td>
+          <td>Avoid</td>
+          <td class="notes">Warp risk; pick in person</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="5">Supplier Subtotal — Home Depot</td>
+          <td class="num">$12.99</td>
+          <td class="num">96.00</td>
+          <td class="num">84.50</td>
+          <td class="num">88.0%</td>
+          <td class="num">11.50</td>
+          <td colspan="3"></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <!-- Grand total -->
+  <div class="grand-total">
+    Grand Total: $25.26 &nbsp; • &nbsp; Length Purchased: 360.00 in &nbsp; • &nbsp; Length Used: 263.00 in &nbsp; • &nbsp; Waste: 97.00 in
+  </div>
+
+</body>
+</html>

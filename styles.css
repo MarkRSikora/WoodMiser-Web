@@ -1,0 +1,606 @@
+/* ===== Global design tokens (added for Project section) ===== */
+:root {
+  --line: #e5e7eb; /* light gray border */
+  --muted: #6b7280; /* slate-500 text */
+  --accent: #0ea5e9; /* sky-500 gradient start */
+}
+
+/* ========== NAVIGATION BAR ========== */
+#navBar {
+  display: flex;
+  flex-direction: column;
+  background-color: #f5f5f5;
+  border-bottom: 1px solid #ccc;
+  position: relative;
+  padding: 0 12px;
+}
+
+.nav-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 6px 0;
+}
+
+.nav-left,
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#navBar button,
+.file-action-group button {
+  margin-left: 0.5em;
+  padding: 0.5em 1em;
+  font-size: 0.95em;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: system-ui, sans-serif;
+  line-height: 1.2em;
+}
+
+#navBar button:hover,
+.file-action-group button:hover {
+  background-color: #eee;
+}
+
+#navBar .nav-left button:first-child,
+#navBar .nav-right button:first-child,
+.file-action-group button:first-child {
+  margin-left: 0;
+}
+
+#modeLabel {
+  font-weight: bold;
+  font-size: 16px;
+  color: #444;
+  margin-left: 8px;
+}
+
+#navBar .app-title {
+  font-weight: bold;
+  font-size: 1.1em;
+  color: #222;
+}
+
+/* ========== FILE ACTION GROUPS ========== */
+.file-action-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-left: 0.5em;
+}
+
+.file-action-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.file-action-group.theme-products button {
+  background-color: #f0f7ff;
+  border: 1px solid #66aaff;
+}
+
+.file-action-group.theme-pieces button {
+  background-color: #f4fff0;
+  border: 1px solid #e6f5e6; /* pale green, blends with background */
+  border: none;
+}
+
+/* ========== SECTION THEMES ========== */
+.theme-products {
+  background-color: #f0f7ff;
+}
+
+.theme-pieces {
+  background-color: #f4fff0;
+}
+
+.theme-project {
+  background-color: #fffaf0;
+}
+
+.theme-results {
+  background-color: #fef0f7;
+}
+
+.section-theme {
+  padding: 12px;
+  border-radius: 8px;
+}
+
+/* ========== NAV BUTTON HIGHLIGHTING ========== */
+#btnNavProducts {
+  background-color: #f0f7ff;
+  border: 1px solid #66aaff;
+}
+
+#btnNavPieces {
+  background-color: #f4fff0;
+  border: 1px solid #66cc66;
+}
+
+#btnNavProject {
+  background-color: #fffaf0;
+  border: 1px solid #e6b800;
+}
+
+#btnNavResults {
+  background-color: #fef0f7;
+  border: 1px solid #cc6699;
+}
+/* ========== INPUT CONTROL GROUPS ========== */
+.sectionInputControls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 1.5em;
+  margin-top: 1.5em;
+}
+
+.model-actions {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  padding: 6px 0;
+}
+
+/* ========== SANDBOX PANEL ========== */
+.sandboxPanel {
+  margin-top: 20px;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #fefefe;
+  max-width: 800px;
+}
+
+/* ========== STARTUP SCREEN ========== */
+#startupScreen {
+  text-align: center;
+  padding: 4em 2em;
+  background-color: #f9f9f9;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  max-width: 600px;
+  margin: 4em auto;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+#startupScreen p {
+  font-size: 1.2em;
+  color: #333;
+}
+
+#startupScreen button {
+  margin: 0.5em;
+  padding: 0.6em 1.4em;
+  font-size: 1em;
+  cursor: pointer;
+  border-radius: 5px;
+  border: 1px solid #bbb;
+  background-color: #fff;
+  transition: background-color 0.2s ease;
+}
+
+#startupScreen button:hover {
+  background-color: #f0f0f0;
+}
+
+/* ========== MODE WARNING BANNER ========== */
+.mode-banner {
+  background-color: #fff4ce;
+  color: #333;
+  padding: 12px 16px;
+  margin: 0 10px 12px 10px;
+  border-left: 6px solid #ffa500;
+  font-weight: bold;
+  font-size: 0.95rem;
+  border-radius: 6px;
+}
+
+/* ========== ALERT / MODAL ========== */
+.wm-alert {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+}
+
+.wm-alert-content {
+  background-color: #fff8f8;
+  color: #a94442;
+  border: 2px solid #ebcccc;
+  padding: 2em;
+  border-radius: 10px;
+  max-width: 600px;
+  font-size: 1.2em;
+  font-weight: bold;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+.wm-alert-button {
+  margin-top: 1.5em;
+  padding: 0.6em 1.5em;
+  font-size: 1em;
+  font-weight: bold;
+  background-color: #fff;
+  border: 1px solid #a94442;
+  color: #a94442;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.wm-alert-button:hover {
+  background-color: #fce4e4;
+}
+
+.wm-modal {
+  display: none; /* Hidden by default */
+  position: fixed;
+  z-index: 999;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5); /* semi-transparent background */
+  justify-content: center;
+  align-items: center;
+}
+
+.wm-modal.show {
+  display: flex; /* Makes the dialog visible */
+}
+
+.wm-modal-content {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  width: 400px;
+  max-width: 90%;
+  text-align: center;
+}
+
+.wm-modal-buttons {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 20px;
+}
+
+/* ========= wm-model key confirmation ========= */
+#wmConfirmKey .wm-modal-content {
+  text-align: center;
+}
+
+#wmConfirmKey input {
+  margin-top: 0.5em;
+  margin-bottom: 1em;
+  width: 60%;
+  padding: 0.4em;
+  font-size: 1em;
+  text-align: center;
+}
+
+#wmConfirmKey .wm-modal-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1em;
+}
+
+#wmConfirmKey button {
+  padding: 0.5em 1.2em;
+  border-radius: 6px;
+  font-size: 1em;
+}
+
+.wm-modal-title {
+  margin-top: 0;
+  margin-bottom: 0.5em;
+  font-size: 1.25em;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* ========== STATUS HIGHLIGHTING ========== */
+.stranded-product {
+  background-color: #ffe5e5;
+}
+
+.warning-product {
+  background-color: #fff3cd;
+}
+
+/* ========== Input Fields ========== */
+
+#productInputs {
+  margin-left: 0;
+  padding-left: 12px; /* or try 0 if you want edge-to-edge */
+}
+
+.productInputRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+  margin-left: 0;
+}
+
+label.spacer {
+  width: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  display: inline-block; /* ensure it's treated as a box */
+  white-space: nowrap;
+  color: transparent; /* hides the 'm' without removing it */
+}
+
+.productInputRow label {
+  width: 120px;
+  text-align: right;
+  font-weight: normal;
+}
+
+.productInputRow input,
+.productInputRow select,
+.productInputRow textarea {
+  width: 150px;
+  padding: 4px 6px;
+  font-size: 0.95em;
+}
+
+/* Group the checkbox and limit number input together */
+.inline-limit-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.25em;
+  margin: 0;
+  white-space: nowrap; /* keep label text from wrapping */
+}
+
+.inline-limit-group label {
+  display: flex;
+  align-items: center;
+  gap: 0.25em; /* tighter spacing between label text and checkbox */
+  margin: 0; /* remove excess space if any */
+}
+
+/* Optional: make the number input smaller */
+#inpProductLimitNumber {
+  width: 60px;
+  padding: 4px;
+  font-size: 0.9em;
+}
+
+#inpProductIsLimited {
+  transform: scale(1.1); /* slightly enlarge checkbox */
+  margin-top: 2px; /* fine-tune vertical alignment */
+}
+
+#inpProductLookupURL {
+  width: 300px;
+  flex-grow: 1;
+}
+
+#btnProductLookup {
+  padding: 5px 10px;
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+
+#productsSection h2 {
+  margin-top: 0.25em;
+  margin-bottom: 0.25em;
+}
+
+#inpProductNotes {
+  width: 600px;
+  min-height: 2.5em;
+  resize: vertical;
+  font-size: 1.2em; /* Try 1.1em or 1.2em if you want it larger */
+  line-height: 1.4;
+}
+
+#productsSection .section-subheading {
+  margin-top: 0;
+  margin-bottom: 0.25em;
+}
+
+/* ========== Filters ========== */
+.product-filter-controls fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px; /* row-gap, column-gap */
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* ========== Product Table ========== */
+#productTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9em;
+  margin-top: 10px;
+}
+
+#productTable th,
+#productTable td {
+  border: 1px solid #ccc;
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+#productTable th {
+  background-color: #f0f0f0;
+  font-weight: bold;
+}
+
+/* debugging */
+/* #productTable tr:nth-child(even) { */
+/*   background-color: #f9f9f9; */
+/* } */
+
+#productTable tbody tr.selected-row {
+  background-color: #ffffcc !important;
+}
+#productTable tr:hover {
+  background-color: #eef;
+  cursor: pointer;
+}
+
+.product-action-buttons {
+  display: flex;
+  gap: 0.5em;
+}
+
+.table-disabled {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.products-displayed-msg {
+  margin-top: 6px;
+  font-style: italic;
+  font-size: 0.95em;
+  color: #444;
+}
+
+/* =====================================================================
+   PIECES: bring visuals/behavior in line with Products without duplication
+   - Shared filter controls (Products + Pieces)
+   - Pieces input rows (mirror Product input rows)
+   - Pieces table (mirror Product table)
+   ===================================================================== */
+
+/* Shared filter controls for both sections */
+.product-filter-controls fieldset,
+.piece-filter-controls fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* “x of y” message for Pieces (parallel to Products) */
+.pieces-displayed-msg {
+  margin-top: 6px;
+  font-style: italic;
+  font-size: 0.95em;
+  color: #444;
+}
+
+/* ===== Pieces Input Fields (mirror of Products) ===== */
+#pieceInputs {
+  margin-left: 0;
+  padding-left: 12px; /* match products */
+}
+
+.pieceInputRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+  margin-left: 0;
+}
+
+.pieceInputRow label {
+  width: 120px;
+  text-align: right;
+  font-weight: normal;
+}
+
+.pieceInputRow input,
+.pieceInputRow select,
+.pieceInputRow textarea {
+  width: 150px;
+  padding: 4px 6px;
+  font-size: 0.95em;
+}
+
+/* ===== Pieces Table (mirror of Products) ===== */
+#pieceTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9em;
+  margin-top: 10px;
+}
+
+#pieceTable th,
+#pieceTable td {
+  border: 1px solid #ccc;
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+#pieceTable th {
+  background-color: #f0f0f0;
+  font-weight: bold;
+}
+
+#pieceTable tbody tr.selected-row {
+  background-color: #ffffcc !important;
+}
+
+#pieceTable tr:hover {
+  background-color: #eef;
+  cursor: pointer;
+}
+
+/* =====================================================================
+   End Pieces alignment
+   ===================================================================== */
+
+/* ===== Pieces heading + notes sizing to match Products ===== */
+#piecesSection h2 {
+  margin-top: 0.25em;
+  margin-bottom: 0.25em;
+}
+
+#piecesSection .section-subheading {
+  margin-top: 0;
+  margin-bottom: 0.25em;
+}
+
+#inpPieceNotes {
+  width: 600px;
+  min-height: 2.5em;
+  resize: vertical;
+  font-size: 1.2em;
+  line-height: 1.4;
+}

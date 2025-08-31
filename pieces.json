@@ -1,0 +1,40 @@
+[
+  {
+    "key": "PI001",
+    "pieceName": "side",
+    "pieceType": "1x2",
+    "pieceLength": 48,
+    "nominalWidth": 2,
+    "nominalThickness": 1,
+    "pieceMaterial": "oak",
+    "pieceNumberRequired": 5,
+    "pieceNotes": "meant to trip up the provisioning of multiple instances for an 8 ft purchase due to kerf and cutoff.",
+    "pieceTotalNumberRequired": 0,
+    "pieceNumberProvisioned": 0,
+    "pieceNumberCut": 0,
+    "pieceIsMatchable": true,
+    "piecePurchase": null,
+    "piecePurchaseKey": "",
+    "pieceProductCandidates": [],
+    "piecePurchaseCandidates": []
+  },
+  {
+    "key": "PI002",
+    "pieceName": "post",
+    "pieceType": "1x2",
+    "pieceLength": 72,
+    "nominalWidth": 2,
+    "nominalThickness": 1,
+    "pieceMaterial": "oak",
+    "pieceNumberRequired": 3,
+    "pieceNotes": "meant to trip up the provisioning of multiple instances for an 12 ft purchase due to kerf and cutoff.",
+    "pieceTotalNumberRequired": 0,
+    "pieceNumberProvisioned": 0,
+    "pieceNumberCut": 0,
+    "pieceIsMatchable": true,
+    "piecePurchase": null,
+    "piecePurchaseKey": "",
+    "pieceProductCandidates": [],
+    "piecePurchaseCandidates": []
+  }
+]

@@ -1,0 +1,172 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cutting Sequence — by Saw Setting</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      margin: 20px;
+    }
+
+    .cut-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+
+    .cut-table th,
+    .cut-table td {
+      border: 1px solid #ccc;
+      padding: 6px 10px;
+      text-align: left;
+    }
+
+    .cut-table th {
+      background-color: #f0f0f0;
+    }
+
+    /* Make the first row of each saw-setting group stand out */
+    .group-start td {
+      border-top-width: 2px;
+      border-top-color: #999;
+    }
+
+    /* Keep early columns tight and readable */
+    .col-saw, .col-id, .col-type {
+      white-space: nowrap;
+    }
+
+    /* Checkbox scale for shop use */
+    .done-check {
+      transform: scale(1.3);
+    }
+
+    @media print {
+      body { font-size: 12pt; }
+      .cut-table th { background-color: #eee !important; }
+      .cut-table { page-break-inside: avoid; }
+      .done-check { transform: scale(1.2); }
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Cutting Sequence (Grouped by Saw Length Setting)</h2>
+
+  <table class="cut-table">
+    <thead>
+      <tr>
+        <th class="col-saw">Saw Length Setting</th>
+        <th class="col-id">Purchased Item ID</th>
+        <th class="col-type">Type</th>
+        <th>Cut Piece Number</th>
+        <th>Length Before Cut</th>
+        <th>Length After Cut</th>
+        <th>Done</th>
+      </tr>
+    </thead>
+    <tbody>
+
+      <!-- Saw setting: 29 3/16″ -->
+      <tr class="group-start">
+        <td class="col-saw">29 3/16″</td>
+        <td class="col-id">&lt;3&gt;</td>
+        <td class="col-type">1×2</td>
+        <td>Vertical2 1/4</td>
+        <td>120″</td>
+        <td>90 13/16″</td>
+        <td><input type="checkbox" class="done-check" /></td>
+      </tr>
+      <tr>
+        <td></td>
+        <td class="col-id">&lt;4&gt;</td>
+        <td class="col-type">1×2</td>
+        <td>Vertical2 2/4</td>
+        <td>96″</td>
+        <td>66 13/16″</td>
+        <td><input type="checkbox" class="done-check" /></td>
+      </tr>
+
+      <!-- Saw setting: 21 1/2″ -->
+      <tr class="group-start">
+        <td class="col-saw">21 1/2″</td>
+        <td class="col-id">&lt;1&gt;</td>
+        <td class="col-type">1×2</td>
+        <td>Side2 2/4</td>
+        <td>119 3/4″</td>
+        <td>98 1/4″</td>
+        <td><input type="checkbox" class="done-check" /></td>
+      </tr>
+      <tr>
+        <td></td>
+        <td class="col-id">&lt;1&gt;</td>
+        <td class="col-type">1×2</td>
+        <td>Side2 3/4</td>
+        <td>98 1/4″</td>
+        <td>76 3/4″</td>
+        <td><input type="checkbox" class="done-check" /></td>
+      </tr>
+      <tr>
+        <td></td>
+        <td class="col-id">&lt;2&gt;</td>
+        <td class="col-type">1×2</td>
+        <td>Side1 4/4</td>
+        <td>33 1/8″</td>
+        <td>12″</td>
+        <td><input type="checkbox" class="done-check" /></td>
+      </tr>
+
+      <!-- Saw setting: 19 3/8″ -->
+      <tr class="group-start">
+        <td class="col-saw">19 3/8″</td>
+        <td class="col-id">&lt;2&gt;</td>
+        <td class="col-type">1×2</td>
+        <td>Side1 2/4</td>
+        <td>72″</td>
+        <td>52 5/8″</td>
+        <td><input type="checkbox" class="done-check" /></td>
+      </tr>
+      <tr>
+        <td></td>
+        <td class="col-id">&lt;1&gt;</td>
+        <td class="col-type">1×2</td>
+        <td>Side2 4/4</td>
+        <td>76 3/4″</td>
+        <td>57 3/8″</td>
+        <td><input type="checkbox" class="done-check" /></td>
+      </tr>
+
+      <!-- Saw setting: 19 1/2″ -->
+      <tr class="group-start">
+        <td class="col-saw">19 1/2″</td>
+        <td class="col-id">&lt;1&gt;</td>
+        <td class="col-type">1×2</td>
+        <td>Side1 1/4</td>
+        <td>57 3/8″</td>
+        <td>37 7/8″</td>
+        <td><input type="checkbox" class="done-check" /></td>
+      </tr>
+      <tr>
+        <td></td>
+        <td class="col-id">&lt;2&gt;</td>
+        <td class="col-type">1×2</td>
+        <td>Side1 3/4</td>
+        <td>52 5/8″</td>
+        <td>33 1/8″</td>
+        <td><input type="checkbox" class="done-check" /></td>
+      </tr>
+
+      <!-- Optional: if you ever want to show stops with no cuts, add a row like this:
+      <tr class="group-start">
+        <td class="col-saw">17″</td>
+        <td colspan="5" style="color:#666;">— no cuts at this stop —</td>
+        <td></td>
+      </tr>
+      -->
+
+    </tbody>
+  </table>
+
+</body>
+</html>

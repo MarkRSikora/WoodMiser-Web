@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Measure and Mark – Compact Layout</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      margin: 20px;
+    }
+
+    .mm-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+
+    .mm-table th,
+    .mm-table td {
+      border: 1px solid #ccc;
+      padding: 6px 10px;
+      text-align: left;
+    }
+
+    .mm-table th {
+      background-color: #f0f0f0;
+    }
+
+    .mm-table td:first-child {
+      font-weight: bold;
+    }
+
+    .mm-table td:nth-child(1),
+    .mm-table td:nth-child(2),
+    .mm-table td:nth-child(3) {
+      white-space: nowrap;
+    }
+
+    @media print {
+      body {
+        font-size: 12pt;
+      }
+
+      .mm-table th {
+        background-color: #eee !important;
+      }
+
+      .mm-table {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Measure and Mark</h2>
+
+  <table class="mm-table">
+    <thead>
+      <tr>
+        <th>Purchased Item ID</th>
+        <th>Type</th>
+        <th>Length</th>
+        <th>Measure from Initial Cutoff End</th>
+        <th>Mark as Piece ID</th>
+        <th>In-Between Marks</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- First purchased board <1> -->
+      <tr>
+        <td>&lt;1&gt;</td>
+        <td>1×2</td>
+        <td>10′</td>
+        <td>21 ½″</td>
+        <td>Side2 2/4</td>
+        <td>21 5/8″</td>
+      </tr>
+      <tr>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>43 1/8″</td>
+        <td>Side2 3/4</td>
+        <td>21 5/8″</td>
+      </tr>
+      <tr>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>64 ¾″</td>
+        <td>Side2 4/4</td>
+        <td>21 5/8″</td>
+      </tr>
+      <tr>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>84 ¼″</td>
+        <td>Side1 1/4</td>
+        <td>19 ½″</td>
+      </tr>
+
+      <!-- Next purchased board <2> -->
+      <tr>
+        <td>&lt;2&gt;</td>
+        <td>1×2</td>
+        <td>6′</td>
+        <td>21 ½″</td>
+        <td>Side2 4/4</td>
+        <td>21 5/8″</td>
+      </tr>
+      <tr>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>41″</td>
+        <td>Side1 3/4</td>
+        <td>19 ½″</td>
+      </tr>
+      <tr>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>60 ½″</td>
+        <td>Side1 4/4</td>
+        <td>19 ½″</td>
+      </tr>
+    </tbody>
+  </table>
+
+</body>
+</html>

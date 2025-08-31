@@ -1,0 +1,57 @@
+.file-action-group.theme-pieces {
+  background-color: #e8f5e9; /* light green */
+  border: 1px solid #81c784;
+}
+
+#pieceInputs {
+  margin-bottom: 10px;
+}
+
+.pieceInputRow label {
+  flex: 0 0 auto;
+}
+
+.pieceInputRow input,
+.pieceInputRow textarea {
+  flex: 0 0 auto;
+}
+
+.pieces-displayed-msg {
+  margin-top: 5px;
+  font-style: italic;
+}
+
+#pieceTable th,
+#pieceTable td {
+  border: 1px solid #ccc;
+  padding: 5px;
+  text-align: left;
+}
+
+#pieceTable th {
+  background-color: #f0f0f0;
+}
+
+.matchable-yes {
+  color: green;
+  font-weight: bold;
+}
+
+.matchable-no {
+  color: red;
+  font-weight: bold;
+}
+/* ------ pieceTable icons ------ */
+#pieceTable td.piece-ok {
+  text-align: center;
+  width: 3rem;
+}
+#pieceTable td.piece-ok .ok {
+  color: #16a34a;
+  font-weight: 700;
+} /* green */
+
+#pieceTable td.piece-ok .x {
+  color: #dc2626;
+  font-weight: 700;
+} /* red */

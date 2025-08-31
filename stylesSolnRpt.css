@@ -1,0 +1,322 @@
+/* =========================
+   Neutral report + Shopping
+   ========================= */
+.theme-report {
+  background-color: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.solution-total {
+  font-weight: bold;
+  background-color: #e6ffe6;
+  border-top: 3px solid #4caf50;
+}
+
+/* Shopping / Purchases */
+.shopping-table {
+  border-collapse: collapse;
+  width: 100%;
+  background-color: #fff;
+}
+.shopping-table th,
+.shopping-table td {
+  border: 1px solid #ccc;
+  padding: 4px 8px;
+  text-align: left;
+  background-color: transparent; /* let row highlight/hover show through */
+}
+.shopping-table tbody tr:nth-child(even):not(.highlighted) > td {
+  background-color: #f9f9f9;
+}
+.shopping-table tbody tr:hover:not(.highlighted) > td {
+  background-color: #f5faff;
+}
+
+/* Unified highlight (Shopping + MandM) */
+.shopping-table tr.highlighted > td,
+#repMeasureMark tr.highlighted > td {
+  background-color: #fff9c4 !important;
+  font-weight: bold;
+}
+.shopping-table tr.highlighted:hover > td,
+#repMeasureMark tr.highlighted:hover > td {
+  background-color: #fffde7 !important;
+}
+
+/* =========================
+   Measure & Mark (MandM)
+   ========================= */
+
+/* Wrapper scroll area */
+#repMeasureMark {
+  max-height: 60vh; /* adjust as you like */
+  overflow: auto;
+}
+
+/* The actual table(s) inside the wrapper */
+#repMeasureMark table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+  font-family: var(--font-sans, Arial, sans-serif);
+  font-size: 0.95rem;
+  background-color: #fff;
+  border: 1px solid #ccc;
+}
+
+/* Header (single, de-duplicated sticky rule) */
+#repMeasureMark thead th {
+  position: sticky;
+  top: 0; /* bump if you have a fixed top bar */
+  z-index: 2;
+  background-color: #f0f4f8;
+  border-bottom: 2px solid #ccc;
+}
+
+/* Rows & cells */
+#repMeasureMark th,
+#repMeasureMark td {
+  padding: 4px 8px;
+  /* NOTE: removed !important so column-specific overrides can work */
+  text-align: center;
+  vertical-align: middle;
+}
+#repMeasureMark tbody tr {
+  border-bottom: 1px solid #ddd;
+}
+#repMeasureMark tbody tr:nth-child(even):not(.highlighted) > td {
+  background-color: #f9f9f9;
+}
+#repMeasureMark tbody tr:hover:not(.highlighted) > td {
+  background-color: #fef9e7;
+}
+
+/* Header sublines (e.g., Provider; Purchase Length; Material) */
+#repMeasureMark th .hdr-sub {
+  display: block;
+  font-weight: normal;
+  font-size: 0.85em;
+  color: #666;
+}
+#repMeasureMark th:nth-child(1),
+#repMeasureMark th:nth-child(2) {
+  white-space: normal;
+}
+
+/* Column 1: Tag on line 1, Provider on line 2 */
+#repMeasureMark td:nth-child(1) {
+  white-space: normal; /* allow the <br> / stacked spans */
+  line-height: 1.2;
+}
+#repMeasureMark td .provider {
+  display: block; /* force second line even without <br> */
+  font-size: 0.85em;
+  color: #666;
+}
+
+/* Column 2: Piece Type / Purchase Length / Material (stacked) */
+#repMeasureMark td:nth-child(2) {
+  white-space: normal;
+  line-height: 1.2;
+}
+#repMeasureMark td:nth-child(2) .sub {
+  font-size: 0.9em;
+  color: #666;
+}
+
+/* Two-line length cells (cols 5–6): inches on top, pretty on bottom */
+#repMeasureMark td:nth-child(5),
+#repMeasureMark td:nth-child(6) {
+  white-space: normal;
+  line-height: 1.2;
+}
+#repMeasureMark .len-inch {
+  display: block; /* CHANGED: was inline */
+  font-variant-numeric: tabular-nums;
+}
+#repMeasureMark .len-pretty {
+  display: block; /* CHANGED: was inline */
+  font-size: 0.9em;
+  color: #555;
+}
+
+/* Group separator (first row of a purchase group) */
+#repMeasureMark tr.group-start td {
+  border-top: 2px solid #e5e7eb;
+}
+
+/* ===== Optional: numeric alignment for cols 4–6 (enable if desired) ===== */
+/*
+#repMeasureMark th:nth-child(4),
+#repMeasureMark th:nth-child(5),
+#repMeasureMark th:nth-child(6),
+#repMeasureMark td:nth-child(4),
+#repMeasureMark td:nth-child(5),
+#repMeasureMark td:nth-child(6) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+*/
+
+/* ======== Cutting Table ======== */
+/* Wrapper scroll area */
+#repCutting {
+  max-height: 60vh;
+  overflow: auto;
+}
+
+/* The table itself */
+#repCutting table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+  font-family: var(--font-sans, Arial, sans-serif);
+  font-size: 0.95rem;
+  background-color: #fff;
+  border: 1px solid #ccc;
+}
+
+/* Sticky header (if you add <thead>) */
+#repCutting thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background-color: #f0f4f8;
+  border-bottom: 2px solid #ccc;
+}
+
+/* Row + Cell basics */
+#repCutting th,
+#repCutting td {
+  padding: 4px 8px;
+  text-align: center;
+  vertical-align: middle;
+}
+#repCutting tbody tr {
+  border-bottom: 1px solid #ddd;
+}
+#repCutting tbody tr:nth-child(even):not(.highlighted) > td {
+  background-color: #f9f9f9;
+}
+#repCutting tbody tr:hover:not(.highlighted) > td {
+  background-color: #fef9e7;
+}
+
+/* Highlighted row */
+#repCutting tr.highlighted td {
+  background-color: #fffacc;
+}
+
+/* Column 1: Saw setting (stacked) */
+#repCutting td:nth-child(1) {
+  white-space: normal;
+  line-height: 1.2;
+}
+
+/* Column 2: Purchase details (tag / provider / type / length) */
+#repCutting td:nth-child(2) {
+  white-space: normal;
+  line-height: 1.2;
+}
+#repCutting td:nth-child(2) .provider,
+#repCutting td:nth-child(2) .sub {
+  font-size: 0.85em;
+  color: #666;
+  display: block;
+}
+
+/* Column 3 and 5: Two-line length cells (before & after) */
+#repCutting td:nth-child(3),
+#repCutting td:nth-child(5) {
+  white-space: normal;
+  line-height: 1.2;
+}
+#repCutting .len-inch {
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+#repCutting .len-pretty {
+  display: block;
+  font-size: 0.9em;
+  color: #555;
+}
+
+/* Optional: group start line (if you ever tag rows like .group-start) */
+#repCutting tr.group-start td {
+  border-top: 2px solid #e5e7eb;
+}
+
+/* ======== For printing ======== */
+@media print {
+  /* Expand previously scrollable sections */
+  #repMeasureMark,
+  #repCutting,
+  #repShopping {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  /* Reset sticky headers so thead can repeat on new pages */
+  #repMeasureMark thead th,
+  #repCutting thead th,
+  #repShopping thead th {
+    position: static !important;
+  }
+
+  /* Let browsers repeat thead/tfoot on page breaks */
+  #repMeasureMark thead,
+  #repCutting thead,
+  #repShopping thead {
+    display: table-header-group;
+  }
+  #repMeasureMark tfoot,
+  #repCutting tfoot,
+  #repShopping tfoot {
+    display: table-footer-group;
+  }
+
+  /* Remove hover/zebra/highlight backgrounds for crisp prints */
+  #repMeasureMark tbody tr:nth-child(even) > td,
+  #repCutting tbody tr:nth-child(even) > td,
+  #repShopping tbody tr:nth-child(even) > td {
+    background: transparent !important;
+  }
+
+  .highlighted {
+    background: transparent !important;
+  }
+
+  /* Darken borders a bit for paper */
+  #repMeasureMark th,
+  #repMeasureMark td,
+  #repCutting th,
+  #repCutting td,
+  #repShopping th,
+  #repShopping td {
+    border-color: #000 !important;
+  }
+
+  /* Avoid awkward breaks in section wrappers (best-effort) */
+  #repShoppingWrap,
+  #repMeasureMarkWrap,
+  #repCuttingWrap {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 12pt;
+  }
+
+  /* Optional: hide app chrome/controls */
+  #navLeft,
+  .results-controls-wrap,
+  .file-action-group,
+  .btn,
+  .wmModal {
+    display: none !important;
+  }
+
+  /* Page margins */
+  body {
+    margin: 0.5in;
+  }
+}

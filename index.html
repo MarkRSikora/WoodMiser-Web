@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+  <!-- SECTION: <head> -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WoodMiser</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles-modal.css" />
+    <link rel="stylesheet" href="stylesPieces.css" />
+    <link rel="stylesheet" href="stylesProject.css" />
+    <link rel="stylesheet" href="stylesResults.css" />
+    <link rel="stylesheet" href="stylesSolnRpt.css" />
+    <style>
+      /* TEMPORARY FIX: add this in styles.css later */
+      .nav-center {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      /* Section chrome */
+      .rep-section {
+        margin: 6px 0 18px;
+      }
+      .rep-summary {
+        cursor: pointer;
+        user-select: none;
+      }
+      .rep-summary h3 {
+        display: inline-block;
+        margin: 6px 0;
+      }
+
+      /* Nice summary bar */
+      details > summary {
+        list-style: none;
+        padding: 8px 10px;
+        border: 1px solid #ccc;
+        background: #f6f6f6;
+        border-radius: 6px;
+      }
+      details[open] > summary {
+        background: #eef6ff;
+        border-color: #bcd7ff;
+      }
+      /* Remove default caret and add our own */
+      details > summary::-webkit-details-marker {
+        display: none;
+      }
+      details > summary::before {
+        content: '▸';
+        display: inline-block;
+        margin-right: 8px;
+        transform: translateY(-1px);
+      }
+      details[open] > summary::before {
+        content: '▾';
+      }
+
+      /* Print: landscape and ensure everything is visible */
+      @media print {
+        @page {
+          size: landscape;
+          margin: 12mm;
+        }
+        /* Most browsers print <details> as-is; we ensure they're open before print via JS */
+        .rep-controls {
+          display: none !important;
+        }
+      }
+    </style>
+    <!-- Ending of SECTION: <head>-->
+  </head>
+
+  <body>
+    <!-- SECTION: Startup Screen -->
+    <div id="startupScreen" class="screen" style="display: none">
+      <!-- TODO: Add welcome message and buttons for Library / New / Last / Saved -->
+      <p>Welcome to WoodMiser. How do you want to use WoodMiser today ?</p>
+      <button onclick="startWoodMiser('new')">New Model</button>
+      <!--<button onclick="startWoodMiser('last')">Last Model</button> -->
+      <button onclick="startWoodMiser('saved')">Saved Model</button>
+      <!-- Ending of SECTION: Startup Screen -->
+    </div>
+
+    <!-- SECTION: Navigation Bar -->
+    <div id="navBar" class="top-nav">
+      <!-- Row 1: Logo + Mode -->
+      <div class="nav-row" id="navTopRow">
+        <span class="app-title">🪵WoodMiser</span>
+        <span id="modeLabel">TBD</span>
+      </div>
+
+      <!-- Row 2: navLeft + navRight buttons -->
+      <div class="nav-row" id="navBottomRow">
+        <div class="nav-left">
+          <!-- Newly Added Navigation Buttons -->
+          <button id="btnNavProducts" onclick="showSection('productsSection')">
+            Products
+          </button>
+          <button id="btnNavPieces" onclick="showSection('piecesSection')">
+            Pieces
+          </button>
+          <button id="btnNavProject" onclick="showSection('projectSection')">
+            Project
+          </button>
+          <button id="btnNavResults" onclick="showSection('resultsSection')">
+            Results
+          </button>
+          <button
+            id="btnNavSolutionReport"
+            onclick="showSection('solutionReportSection')"
+          >
+            Soln Rpt
+          </button>
+          <button
+            id="btnNavComparisonReport"
+            onclick="showSection('comparisonReportSection')"
+          >
+            Comp Rpt
+          </button>
+        </div>
+
+        <!-- 🔧 File Action -->
+        <div id="bottomFileActions" class="file-action-container">
+          <div id="ProductFileActions" class="file-action-group theme-products">
+            <button
+              id="btnImportProducts"
+              onclick="triggerProductImport()"
+              title="Replace current product list with a new library file"
+            >
+              📁 Im Prod
+            </button>
+            <button
+              id="btnAppendProducts"
+              onclick="triggerProductAppend()"
+              title="Add products from another JSON file to the current list"
+            >
+              📁 App Prod
+            </button>
+            <button
+              id="btnExportProducts"
+              onclick="triggerProductExport()"
+              title="Save current product list as JSON file"
+              aria-label="Export product library"
+            >
+              📦 Ex Prod
+            </button>
+
+            <!-- for hidden file input -->
+            <input
+              type="file"
+              id="fileProductImportInput"
+              accept=".json"
+              style="display: none"
+            />
+
+            <!-- for hidden file append -->
+            <input
+              type="file"
+              id="fileProductAppendInput"
+              accept=".json"
+              style="display: none"
+            />
+          </div>
+
+          <div id="PieceFileActions" class="file-action-group theme-pieces">
+            <button
+              id="btnImportPieces"
+              onclick="triggerPieceImport()"
+              title="Replace current piece list with a new library file"
+            >
+              📁 Im Pcs
+            </button>
+            <button
+              id="btnAppendPieces"
+              onclick="triggerPieceAppend()"
+              title="Add pieces from another JSON file to the current list"
+            >
+              📁 Ap Pcs
+            </button>
+            <button
+              id="btnExportPieces"
+              onclick="exportPieceLibrary()"
+              title="Save current pieces list as JSON file"
+              aria-label="Export piece library"
+            >
+              📦 Ex Pcs
+            </button>
+
+            <!-- for hidden file input -->
+            <input
+              type="file"
+              id="filePieceImportInput"
+              accept=".json"
+              style="display: none"
+            />
+
+            <!-- for hidden file append -->
+            <input
+              type="file"
+              id="filePieceAppendInput"
+              accept=".json"
+              style="display: none"
+            />
+          </div>
+        </div>
+
+        <!-- modelSaveCancel-->
+        <div id="modelSaveCancel" class="model-actions">
+          <button
+            id="btnSaveModel"
+            onclick="triggerModelExport()"
+            title="Save the current model to file"
+          >
+            💾 Save
+          </button>
+          <button
+            id="btnCancelModel"
+            onclick="cancelModel()"
+            title="Exit Library Mode without saving changes"
+          >
+            ❌ Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Ending of SECTION: Navigation Bar -->
+
+    <!-- SECTION: Mode Warning Banner -->
+    <div id="modeWarning" class="mode-banner" style="display: none"></div>
+
+    <!-- SECTION: Products -->
+    <div
+      id="productsSection"
+      class="screen section-theme theme-products"
+      style="display: none"
+    >
+      <h2>Products</h2>
+
+      <div id="productInputs">
+        <p class="section-subheading">Product Information</p>
+        <!-- Row 1: Key, Type, Nominal Thickness, Nominal Width, Length -->
+        <div class="productInputRow">
+          <label for="inpProductKey">Key</label>
+          <input id="inpProductKey" type="text" style="width: 75px" />
+
+          <label for="inpProductType">Type</label>
+          <input id="inpProductType" type="text" style="width: 100px" />
+
+          <label for="inpProductNomThk">Nominal Thickness</label>
+          <input id="inpProductNomThk" type="text" style="width: 75px" />
+
+          <label for="inpProductNomWid">Nominal Width</label>
+          <input id="inpProductNomWid" type="text" style="width: 75px" />
+
+          <label for="inpProductLength">Length</label>
+          <input id="inpProductLength" type="text" style="width: 75px" />
+        </div>
+
+        <!-- Row 2: Material, Supplier, Cost, Preference -->
+        <div class="productInputRow">
+          <label for="inpProductMaterial">Material</label>
+          <input id="inpProductMaterial" type="text" style="width: 150px" />
+
+          <label for="inpProductSupplier">Supplier</label>
+          <input id="inpProductSupplier" type="text" style="width: 200px" />
+
+          <div class="inline-limit-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="inpProductIsLimited" />
+              Is Limited?
+            </label>
+            <input
+              type="number"
+              id="inpProductLimitNumber"
+              min="1"
+              step="1"
+              title="Limit quantity (if limited)"
+            />
+          </div>
+
+          <label for="inpProductCost">Cost $</label>
+          <input
+            id="inpProductCost"
+            type="number"
+            step="0.01"
+            style="width: 75px"
+          />
+
+          <label for="inpProductPreference">Preference</label>
+          <select id="inpProductPreference" style="width: 150px">
+            <option value="Neutral">Neutral</option>
+            <option value="Preferred">Preferred</option>
+            <option value="Avoid">Avoid</option>
+            <option value="Exclude">Exclude</option>
+          </select>
+        </div>
+
+        <!-- Row 3: Lookup URL + Button -->
+        <div class="productInputRow">
+          <label for="inpProductLookupURL">Lookup URL</label>
+          <input id="inpProductLookupURL" type="url" />
+          <button
+            id="btnProductLookup"
+            type="button"
+            onclick="handleProductLookup()"
+          >
+            🔍 Lookup
+          </button>
+        </div>
+
+        <!-- Row 4: Notes -->
+        <div class="productInputRow">
+          <label for="inpProductNotes">Notes</label>
+          <textarea id="inpProductNotes" rows="2"></textarea>
+        </div>
+      </div>
+
+      <!-- Product editing buttons -->
+      <div id="productInputControls" class="sectionInputControls">
+        <button
+          id="btnProductNew"
+          onclick="productNew()"
+          title="Add a new product"
+          aria-label="Add a new product"
+        >
+          ➕ New
+        </button>
+        <button
+          id="btnProductOK"
+          onclick="productOK()"
+          title="Save new or edited product"
+          aria-label="Save new or edited product"
+        >
+          ✅ OK
+        </button>
+        <button
+          id="btnProductCancel"
+          onclick="productCancel()"
+          title="Cancel adding or editing"
+          aria-label="Cancel adding or editing"
+        >
+          ❌ Cancel
+        </button>
+        <button
+          id="btnProductEdit"
+          onclick="productEdit()"
+          title="Edit selected product"
+          aria-label="Edit selected product"
+        >
+          ✏️ Edit
+        </button>
+        <button
+          id="btnProductDelete"
+          onclick="productDelete()"
+          title="Delete selected product"
+          aria-label="Delete selected product"
+        >
+          🗑️ Delete
+        </button>
+        <button
+          id="btnProductDeleteAll"
+          onclick="productDeleteAll()"
+          title="Delete all products"
+          aria-label="Delete all products"
+        >
+          🔥 Delete All
+        </button>
+        <button
+          id="btnProductCopy"
+          onclick="productCopy()"
+          title="Copy selected product"
+          aria-label="Copy selected product"
+        >
+          📋 Copy
+        </button>
+        <button
+          id="btnProductPaste"
+          onclick="productPaste()"
+          title="Paste into blank fields"
+          aria-label="Paste into blank fields"
+        >
+          📥 Paste
+        </button>
+      </div>
+
+      <!-- Product filters -->
+      <div id="productFilters" class="product-filter-controls">
+        <fieldset>
+          <legend>Filter your products shown in the table</legend>
+
+          <label for="filterType">Type:</label>
+          <select id="filterType">
+            <option value="All">All</option>
+            <!-- Dynamically add other type options -->
+          </select>
+
+          <label for="filterMaterial">Material:</label>
+          <select id="filterMaterial">
+            <option value="All">All</option>
+            <!-- Dynamically add other material options -->
+          </select>
+
+          <label for="filterSupplier">Supplier:</label>
+          <select id="filterSupplier">
+            <option value="All">All</option>
+            <!-- Dynamically add other supplier options -->
+          </select>
+        </fieldset>
+
+        <div id="productsDisplayedMsg" class="products-displayed-msg">
+          <!-- Will be filled dynamically by productConfigUI -->
+        </div>
+      </div>
+
+      <!-- Product Table -->
+      <div id="productTableContainer">
+        <table id="productTable">
+          <thead>
+            <tr>
+              <th>Key</th>
+              <th>Type</th>
+              <th>Material</th>
+              <th>Supplier</th>
+              <th>Cost</th>
+              <th>Length</th>
+              <th>Preference</th>
+              <th>Is Limited</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- JS will populate rows here -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Ending of SECTION: Products -->
+    </div>
+
+    <!-- SECTION: Pieces -->
+    <div
+      id="piecesSection"
+      class="screen section-theme theme-pieces"
+      style="display: none"
+    >
+      <h2>Pieces</h2>
+
+      <div id="pieceInputs">
+        <p class="section-subheading">Piece Information</p>
+        <!-- Row 1: Key, Name, Material, #Reqd -->
+        <div class="pieceInputRow">
+          <label for="inpPieceKey">Key</label>
+          <input id="inpPieceKey" type="text" style="width: 75px" />
+
+          <label for="inpPieceName">Name</label>
+          <input id="inpPieceName" type="text" style="width: 75px" />
+
+          <label for="inpPieceMaterial">Material</label>
+          <input id="inpPieceMaterial" type="text" style="width: 75px" />
+
+          <label for="inpPieceNumberRequired"># Required</label>
+          <input
+            id="inpPieceNumberRequired"
+            type="number"
+            min="0"
+            step="1"
+            style="width: 75px"
+          />
+        </div>
+
+        <!-- Row 2: Type, Nom Width, Nom Thick, Length -->
+        <div class="pieceInputRow">
+          <label for="inpPieceType">Type</label>
+          <input id="inpPieceType" type="text" style="width: 100px" />
+
+          <label for="inpPieceNomThk">Nominal Thickness</label>
+          <input id="inpPieceNomThk" type="text" style="width: 75px" />
+
+          <label for="inpPieceNomWid">Nominal Width</label>
+          <input id="inpPieceNomWid" type="text" style="width: 75px" />
+
+          <label for="inpPieceLength">Length</label>
+          <input id="inpPieceLength" type="text" style="width: 75px" />
+        </div>
+        <!-- Row 3: Notes -->
+        <div class="pieceInputRow">
+          <label for="inpPieceNotes">Notes</label>
+          <textarea id="inpPieceNotes" rows="2"></textarea>
+        </div>
+      </div>
+
+      <!-- Piece editing buttons -->
+      <div id="pieceInputControls" class="sectionInputControls">
+        <button
+          id="btnPieceNew"
+          onclick="pieceNew()"
+          title="Add a new piece"
+          aria-label="Add a new piece"
+        >
+          ➕ New
+        </button>
+        <button
+          id="btnPieceOK"
+          onclick="pieceOK()"
+          title="Save new or edited piece"
+          aria-label="Save new or edited piece"
+        >
+          ✅ OK
+        </button>
+        <button
+          id="btnPieceCancel"
+          onclick="pieceCancel()"
+          title="Cancel adding or editing"
+          aria-label="Cancel adding or editing"
+        >
+          ❌ Cancel
+        </button>
+        <button
+          id="btnPieceEdit"
+          onclick="pieceEdit()"
+          title="Edit selected piece"
+          aria-label="Edit selected piece"
+        >
+          ✏️ Edit
+        </button>
+        <button
+          id="btnPieceDelete"
+          onclick="pieceDelete()"
+          title="Delete selected piece"
+          aria-label="Delete selected piece"
+        >
+          🗑️ Delete
+        </button>
+        <button
+          id="btnPieceDeleteAll"
+          onclick="pieceDeleteAll()"
+          title="Delete all pieces"
+          aria-label="Delete all pieces"
+        >
+          🔥 Delete All
+        </button>
+        <button
+          id="btnPieceCopy"
+          onclick="pieceCopy()"
+          title="Copy selected piece"
+          aria-label="Copy selected piece"
+        >
+          📋 Copy
+        </button>
+        <button
+          id="btnPiecePaste"
+          onclick="piecePaste()"
+          title="Paste into blank fields"
+          aria-label="Paste into blank fields"
+        >
+          📥 Paste
+        </button>
+      </div>
+
+      <!-- Piece filters -->
+      <div id="pieceFilters" class="piece-filter-controls">
+        <fieldset>
+          <legend>Filter your pieces shown in the table</legend>
+
+          <label for="filterPieceType">Type:</label>
+          <select id="filterPieceType">
+            <option value="All">All</option>
+            <!-- Dynamically add other type options -->
+          </select>
+
+          <label for="filterPieceMaterial">Material:</label>
+          <select id="filterPieceMaterial">
+            <option value="All">All</option>
+            <!-- Dynamically add other material options -->
+          </select>
+        </fieldset>
+
+        <div id="piecesDisplayedMsg" class="pieces-displayed-msg">
+          <!-- Will be filled dynamically by pieceConfigUI -->
+        </div>
+      </div>
+
+      <!-- Piece Table -->
+      <table id="pieceTable">
+        <thead>
+          <tr>
+            <th>Key</th>
+            <th>Type</th>
+            <th>Name</th>
+            <th>#Required</th>
+            <th>Length</th>
+            <th>Material</th>
+            <th>OK?</th>
+            <!-- isMatchable indicator -->
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <!-- Ending of SECTION: Pieces -->
+    </div>
+
+    <!-- SECTION: Project -->
+    <div id="projectSection" class="screen section-theme theme-project">
+      <h2>Project Control</h2>
+
+      <!-- Project – Simulation Controls (v7 baseline) -->
+      <div class="project-card" id="projectCard">
+        <div class="project-header">
+          <strong>Specify parameters & launch the solver</strong>
+          <button id="btnCalculate" type="button" onclick="void calculate();">
+            <span class="icon" aria-hidden="true">▶</span>
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="label">Calculate</span>
+          </button>
+        </div>
+
+        <div class="project-body">
+          <div class="grid">
+            <!-- Left: Inputs & Options -->
+            <div class="group">
+              <h3>Inputs & Options</h3>
+
+              <div class="row tight">
+                <label for="inpProjectName">Project Name</label>
+                <input
+                  id="inpProjectName"
+                  type="text"
+                  placeholder="e.g., Shaker Console – Oak"
+                  onchange="projectConfigUI('inpProjectName')"
+                />
+              </div>
+
+              <div class="checkbox">
+                <input
+                  id="chkRandomize"
+                  type="checkbox"
+                  checked
+                  onchange="projectConfigUI('chkRandomize')"
+                />
+                <label for="chkRandomize">Randomize workflow?</label>
+                <div
+                  class="help"
+                  title="Randomizes the order of piece provisioning and purchase selection."
+                >
+                  ?
+                </div>
+              </div>
+
+              <div class="checkbox">
+                <input
+                  id="chkEliminateHigherPriced"
+                  type="checkbox"
+                  checked
+                  onchange="projectConfigUI('chkRandomize')"
+                />
+                <label for="chkEliminateHigherPriced"
+                  >Eliminate higher priced products identical to lower priced
+                  products</label
+                >
+                <div
+                  class="help"
+                  title="Filters higher-priced duplicates when identical products exist."
+                >
+                  ?
+                </div>
+              </div>
+
+              <div class="checkbox">
+                <input
+                  id="chkUseMyShopFirst"
+                  type="checkbox"
+                  onchange="projectConfigUI('chkUseMyShopFirst')"
+                />
+                <label for="chkUseMyShopFirst"
+                  >Use products from 'my shop' first before all others</label
+                >
+                <div
+                  class="help"
+                  title="Prioritize using products with supplier 'my shop' before all other products."
+                >
+                  ?
+                </div>
+              </div>
+
+              <div style="margin-top: 10px">
+                <label
+                  style="
+                    display: block;
+                    margin-bottom: 6px;
+                    color: var(--muted);
+                    font-weight: 600;
+                    text-transform: uppercase;
+                    font-size: 12px;
+                  "
+                  >Product Preference Inclusion</label
+                >
+                <div class="inline-input" style="flex-wrap: wrap; gap: 12px">
+                  <label class="checkbox"
+                    ><input
+                      id="prefPreferred"
+                      type="checkbox"
+                      onchange="updateProductPreferences('preferred')"
+                      checked
+                    />
+                    Preferred</label
+                  >
+                  <label class="checkbox"
+                    ><input
+                      id="prefNeutral"
+                      type="checkbox"
+                      onchange="updateProductPreferences('neutral')"
+                      checked
+                    />
+                    Neutral</label
+                  >
+                  <label class="checkbox"
+                    ><input
+                      id="prefAvoid"
+                      type="checkbox"
+                      onchange="updateProductPreferences('avoid')"
+                      checked
+                    />
+                    Avoid</label
+                  >
+                  <label class="checkbox"
+                    ><input
+                      id="prefExclude"
+                      type="checkbox"
+                      onchange="updateProductPreferences('exclude')"
+                    />
+                    Exclude</label
+                  >
+                  <label class="checkbox"
+                    ><input
+                      id="prefAll"
+                      type="checkbox"
+                      onchange="updateProductPreferences('all')"
+                    />
+                    All</label
+                  >
+                </div>
+
+                <!-- Initialize preferences after DOM elements exist -->
+                <script>
+                  document.addEventListener('DOMContentLoaded', () => {
+                    updateProductPreferences(''); // sync globals from current checkbox states
+                  });
+                </script>
+              </div>
+            </div>
+
+            <!-- Right: Execution Controls -->
+            <div class="group">
+              <h3>Execution Controls</h3>
+
+              <div class="row">
+                <label for="numIterations"
+                  >Number of Iterations (or 'auto')</label
+                >
+                <input
+                  id="numIterations"
+                  type="text"
+                  placeholder="e.g., 5000 or 'auto'"
+                  value="100"
+                  onchange="projectConfigUI('numIterations')"
+                />
+              </div>
+
+              <div class="row">
+                <label for="numAssemblies">Number of Assemblies</label>
+                <input
+                  id="numAssemblies"
+                  type="number"
+                  step="1"
+                  min="1"
+                  placeholder="e.g., 20"
+                  value="1"
+                  onchange="projectConfigUI('numAssemblies')"
+                />
+              </div>
+
+              <div class="row">
+                <label for="numKerf">Kerf</label>
+                <input
+                  id="numKerf"
+                  type="text"
+                  step="0.01"
+                  min="0"
+                  placeholder='e.g., 1/8" or 0.125'
+                  value='1/8"'
+                  onchange="projectConfigUI('numKerf')"
+                />
+              </div>
+
+              <div class="row">
+                <label for="numCutoff">Cutoff</label>
+                <input
+                  id="numCutoff"
+                  type="text"
+                  step="0.01"
+                  min="0"
+                  placeholder='e.g., 1/4" or 0.25'
+                  value='1/4"'
+                  onchange="projectConfigUI('numCutoff')"
+                />
+              </div>
+
+              <div class="row">
+                <label>Save Top Solutions</label>
+                <div class="inline-input right">
+                  <input
+                    id="numSaveTop"
+                    type="number"
+                    step="1"
+                    min="1"
+                    value="5"
+                    onchange="projectConfigUI('numSaveTop')"
+                  />
+                </div>
+              </div>
+
+              <div class="row">
+                <label>Save Bottom Solutions</label>
+                <div class="inline-input right">
+                  <input
+                    id="numSaveBottom"
+                    type="number"
+                    step="1"
+                    min="1"
+                    value="5"
+                    onchange="projectConfigUI('numSaveBottom')"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- KPIs -->
+          <div class="summary" aria-live="polite">
+            <div class="kpi">
+              <div class="label">Unique Solutions</div>
+              <div class="value" id="kpiUniqueSolutions">-</div>
+            </div>
+            <div class="kpi">
+              <div class="label">Best Cost</div>
+              <div class="value" id="kpiBestCost">-</div>
+            </div>
+            <div class="kpi">
+              <div class="label">Highest Efficiency</div>
+              <div class="value" id="kpiHighestEfficiency">-</div>
+            </div>
+            <div class="kpi">
+              <div class="label">Best Preference</div>
+              <div class="value" id="kpiBestPreference">-</div>
+            </div>
+          </div>
+
+          <!-- MESSAGES ROW: Warnings + Notes -->
+          <div class="project-messages">
+            <div class="message-panel">
+              <div class="message-header">WARNINGS</div>
+              <div
+                id="warningsBox"
+                class="message-box"
+                role="region"
+                aria-live="polite"
+              >
+                <!-- WM will inject <li>/<div> items here -->
+                <em>No warnings yet.</em>
+              </div>
+            </div>
+
+            <div class="message-panel">
+              <label class="message-header" for="txtNotes">NOTES</label>
+              <textarea
+                id="txtNotes"
+                class="message-notes"
+                placeholder="Any data issues or execution notes..."
+                onchange="projectConfigUI('notes')"
+              ></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Ending of SECTION: Project -->
+    </div>
+
+    <!-- SECTION: Results -->
+    <div
+      id="resultsSection"
+      class="screen section-theme theme-results"
+      style="display: none"
+    >
+      <h2>Results</h2>
+
+      <div class="results-layout">
+        <!-- LEFT COLUMN: Table -->
+        <div class="results-col col-left">
+          <div id="resultsSelStatus" class="results-selection-status"></div>
+
+          <table id="resultsTable">
+            <thead>
+              <tr>
+                <th class="col-rank">Solution</th>
+                <!-- was "Rank" -->
+                <th class="col-solution">Key</th>
+                <!-- was "Solution" -->
+                <th class="col-cost">Cost</th>
+                <th class="col-eff">Efficiency</th>
+                <th class="col-pref">Preference</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>SO001</td>
+                <td>$152.30</td>
+                <td>88.4%</td>
+                <td>Preferred</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>SO002</td>
+                <td>$160.00</td>
+                <td>85.1%</td>
+                <td>Neutral</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>SO003</td>
+                <td>$165.25</td>
+                <td>82.9%</td>
+                <td>Neutral</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- MIDDLE COLUMN: Metric Radios -->
+        <div class="results-col col-middle">
+          <fieldset class="results-controls-vertical">
+            <legend>View By</legend>
+            <label class="metric-option">
+              <input type="radio" name="resultsMetric" value="cost" checked />
+              <span class="metric-chip chip-cost">Cost</span>
+            </label>
+            <label class="metric-option">
+              <input type="radio" name="resultsMetric" value="efficiency" />
+              <span class="metric-chip chip-eff">Efficiency</span>
+            </label>
+            <label class="metric-option">
+              <input type="radio" name="resultsMetric" value="preference" />
+              <span class="metric-chip chip-pref">Preference</span>
+            </label>
+          </fieldset>
+
+          <div class="results-action-buttons">
+            <button id="btnReport" onclick="triggerRenderSolutionReport()">
+              Report
+            </button>
+            <button id="btnCompare" class="results-btn">Compare</button>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Solution Summary -->
+        <div class="results-col col-right">
+          <fieldset class="solution-summary">
+            <legend>Solution Summary</legend>
+            <div id="solutionSummaryContent" class="summary-placeholder">
+              Run the solver and select a row to see details here.
+            </div>
+          </fieldset>
+        </div>
+      </div>
+    </div>
+    <!-- Ending of SECTION: Results -->
+
+    <!-- ==== Solution Report (collapsible sections) ==== -->
+    <div
+      id="solutionReportSection"
+      class="screen section-theme theme-report"
+      style="display: none; margin: 20px"
+    >
+      <div id="solutionReportContent" class="report-content">
+        <!-- Report content will be dynamically inserted here -->
+      </div>
+
+      <!-- Top controls -->
+      <div
+        class="rep-controls"
+        style="margin: 0 0 12px 0; display: flex; gap: 8px; flex-wrap: wrap"
+      >
+        <button onclick="hideSolutionReport()">Back to Results</button>
+        <button onclick="window.print()">Print</button>
+        <button onclick="repExpandAll()">Expand All</button>
+        <button onclick="repCollapseAll()">Collapse All</button>
+        <button onclick="clearHighlights()">Clear Selection</button>
+      </div>
+
+      <!-- General / Header (fixed) -->
+      <section id="repGeneral" class="rep-section">
+        <h2 style="margin: 0 0 8px 0">Solution Report</h2>
+        <div><strong>Project:</strong> <span id="repProjName">—</span></div>
+        <div>
+          <strong>Solution:</strong> <span id="repSolKey">—</span> —
+          <span id="repSolName">—</span>
+        </div>
+        <div><strong>Total Cost:</strong> <span id="repTotalCost">—</span></div>
+        <div>
+          <strong>Efficiency:</strong> <span id="repEfficiency">—</span> &nbsp;
+          • &nbsp; <strong>Preference:</strong>
+          <span id="repPreference">—</span>
+        </div>
+        <div><strong>Iterations:</strong> <span id="repIter">—</span></div>
+        <div>
+          <strong>Kerf:</strong> <span id="repKerf">—</span> &nbsp; • &nbsp;
+          <strong>Cutoff:</strong> <span id="repCutoff">—</span>
+        </div>
+        <div><strong>Notes:</strong> <span id="repNotes">—</span></div>
+        <hr style="margin: 12px 0" />
+      </section>
+
+      <!-- Shopping / Purchases -->
+      <details id="repShoppingWrap" open>
+        <summary class="rep-summary"><h3>Shopping / Purchases</h3></summary>
+        <div id="repShopping" class="rep-section">
+          <!-- renderShopping() injects the table here -->
+        </div>
+      </details>
+
+      <!-- Measure & Mark -->
+      <details id="repMeasureMarkWrap" open>
+        <summary class="rep-summary"><h3>Measure &amp; Mark</h3></summary>
+        <div id="repMeasureMark" class="rep-section table-scroll">
+          <!-- renderMeasureMark() injects per-board tables here -->
+        </div>
+      </details>
+
+      <!-- Cutting Sequence -->
+      <details id="repCuttingWrap" open>
+        <summary class="rep-summary"><h3>Cutting Sequence</h3></summary>
+        <div id="repCutting" class="rep-section">
+          <!-- renderCutting() injects the saw-stop table here -->
+        </div>
+      </details>
+    </div>
+
+    <!-- SECTION: Comparison Report -->
+    <div id="comparisonReportSection" class="screen" style="display: none">
+      <!-- TODO: Compare cost, efficiency, etc. across solutions -->
+      <h2>Comparison Report</h2>
+      <!-- Ending of SECTION: Comparison Report -->
+    </div>
+
+    <!-- SECTION: Alerts (wmAlert messages) -->
+    <div id="alertsSection">
+      <div id="wmAlert" class="wm-alert" style="display: none">
+        <div class="wm-alert-content">
+          <span id="wmAlertMessage">This is a test alert message.</span>
+          <button onclick="closeWMAlert()" class="wm-alert-button">OK</button>
+        </div>
+      </div>
+
+      <div id="wmConfirm" class="wm-modal" style="display: none">
+        <div class="wm-modal-content">
+          <p id="wmConfirmMessage">Confirmation message goes here.</p>
+          <div class="wm-modal-buttons">
+            <button id="wmConfirmYes">Yes</button>
+            <button id="wmConfirmNo">No</button>
+            <button id="wmConfirmCancel">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="wmConfirmKey" class="wm-modal" style="display: none">
+        <div class="wm-modal-content">
+          <h3 class="wm-modal-title">🔑 Decision Required</h3>
+          <p id="wmConfirmKeyMessage">Confirmation message goes here.</p>
+          <input
+            type="text"
+            id="wmConfirmKeyInput"
+            placeholder='Type "yes", "no", or "cancel"'
+          />
+          <div class="wm-modal-buttons">
+            <button id="wmConfirmKeyOk">OK</button>
+            <button id="wmConfirmKeyCancel">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="wmPromptFilename" class="wm-modal" style="display: none">
+        <div class="wm-modal-content">
+          <h3 class="wm-modal-title">📁 Export Filename</h3>
+          <p>Enter a name for your export file (no extension):</p>
+          <input
+            type="text"
+            id="wmPromptFilenameInput"
+            placeholder="e.g., products_oak_1x6"
+          />
+          <div class="wm-modal-buttons">
+            <button id="wmPromptFilenameOk">OK</button>
+            <button id="wmPromptFilenameCancel">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEW: Flexible Modal controlled by wmConfirmX -->
+      <div id="wmModal" style="display: none">
+        <div id="wmModalBackdrop"></div>
+        <div id="wmModalBox">
+          <div id="wmModalHeader">
+            <h2 id="wmModalTitle">Title goes here</h2>
+          </div>
+          <div id="wmModalMessage">
+            <p id="wmModalBody">Message text goes here.</p>
+          </div>
+          <div id="wmModalButtons">
+            <button id="btnModalYes">Yes</button>
+            <button id="btnModalNo">No</button>
+            <button id="btnModalCancel">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- END alertsSection -->
+
+    <!-- SECTION: Debug Panel (optional) -->
+    <div id="debugPanel" style="display: none">
+      <!-- Future dev tools or debug info -->
+      <!-- Ending of SECTION: Debug Panel -->
+    </div>
+
+    <!-- SECTION: Footer (optional) -->
+    <div id="footer" style="display: none">
+      <!-- Version info, copyright -->
+      <!-- Ending of SECTION: Footer -->
+    </div>
+
+    <!-- Scripts -->
+    <script src="classes.js"></script>
+    <script src="globals.js"></script>
+    <script src="subsGeneral.js"></script>
+    <script src="subsLengthFunctions.js"></script>
+    <script src="subsProducts.js"></script>
+    <script src="subsPieces.js"></script>
+    <script src="subsReadWrite.js"></script>
+    <script src="subsProductsUI.js"></script>
+    <script src="subsPiecesUI.js"></script>
+    <script src="subsProjectUI.js"></script>
+    <script src="subsResultsUI.js"></script>
+    <script src="subsSolutionReport.js"></script>
+    <script src="main.js"></script>
+
+    <script>
+      // Safer repQuery: falls back to whole doc if the section isn't found
+      function repQuery(selector) {
+        const root = document.getElementById('solutionReportSection');
+        const scope = root ?? document;
+        return scope.querySelectorAll(selector);
+      }
+
+      // Expand/Collapse helpers (keep your versions if you prefer)
+      function repExpandAll() {
+        repQuery('details').forEach((d) => d.setAttribute('open', ''));
+      }
+      function repCollapseAll() {
+        repQuery('details').forEach((d) => d.removeAttribute('open'));
+      }
+
+      // Auto-expand for print, then restore original state after printing
+      (function setPrintExpansion() {
+        // avoid double-binding during live reloads
+        if (window._wmPrintHandlersInstalled) return;
+        window._wmPrintHandlersInstalled = true;
+
+        let states = null; // Map<HTMLElement, boolean>
+
+        function saveStates() {
+          states = new Map();
+          repQuery('details').forEach((d) => {
+            states.set(d, d.hasAttribute('open'));
+          });
+        }
+        function expandAll() {
+          repQuery('details').forEach((d) => d.setAttribute('open', ''));
+        }
+        function restoreStates() {
+          if (!states) return;
+          states.forEach((wasOpen, d) => {
+            if (wasOpen) d.setAttribute('open', '');
+            else d.removeAttribute('open');
+          });
+          states = null;
+        }
+
+        function beforePrint() {
+          console.debug('[print] beforeprint fired');
+          saveStates();
+          expandAll();
+        }
+        function afterPrint() {
+          console.debug('[print] afterprint fired');
+          restoreStates();
+        }
+
+        // Native print events
+        window.addEventListener('beforeprint', beforePrint);
+        window.addEventListener('afterprint', afterPrint);
+
+        // Fallback for browsers that only emit matchMedia changes
+        const mql = window.matchMedia && window.matchMedia('print');
+        if (mql) {
+          if (typeof mql.addEventListener === 'function') {
+            mql.addEventListener('change', (e) =>
+              e.matches ? beforePrint() : afterPrint()
+            );
+          } else if (typeof mql.addListener === 'function') {
+            // older API
+            mql.addListener((e) => (e.matches ? beforePrint() : afterPrint()));
+          }
+        }
+
+        // One-time sanity log
+        console.debug(
+          '[print] handler installed, section exists:',
+          !!document.getElementById('solutionReportSection'),
+          'details found:',
+          repQuery('details').length
+        );
+      })();
+    </script>
+
+    <!-- Ending of Scripts -->
+  </body>
+</html>
